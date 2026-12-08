@@ -35,10 +35,7 @@ const MENSAJES = {
   codigo_en_proceso: 'Este código se está registrando en otro momento. Inténtalo de nuevo en 15 minutos.',
   correo_invalido: 'Escribe un correo electrónico válido.',
   correo_ya_registrado: 'Este correo ya tiene acceso a este curso. Ingresa con tu correo en «Introducir correo».',
-  correo_no_asociado: 'Correo no asociado.',
-  correo_otro_curso: 'Este correo no está asociado a este curso.',
-  otp_incorrecto: 'El código de verificación no es correcto.',
-  otp_expirado: 'El código de verificación venció (15 minutos). Pide uno nuevo con «Reenviar código».',
+  otp_incorrecto: 'El código de verificación no es correcto o ya venció (vence a los 15 minutos).',
   otp_bloqueado: 'Demasiados intentos con este código. Pide uno nuevo con «Reenviar código».',
   demasiados: 'Ya enviamos varios códigos a este correo. Espera 15 minutos e inténtalo de nuevo.',
   red: 'No pudimos conectarnos. Revisa tu conexión e inténtalo de nuevo.',
@@ -150,7 +147,7 @@ function pantallaAcceso() {
     if (!RE_CORREO.test(correo)) { error(fCorreo, { estado: 'correo_invalido' }); return; }
     const pedir = () => ingresarConCorreo(id, correo);
     const r = await enviar(fCorreo, 'Enviando código…', pedir);
-    if (r && (r.estado === 'enviado' || r.estado === 'espera_reenvio')) pantallaOtp(correo, pedir, r);
+    if (r && (r.estado === 'enviado' || r.estado === 'espera_reenvio')) pantallaOtp(correo, pedir, r, true);
     else if (r && r.estado === 'vencido') pantallaVencido();
     else error(fCorreo, r);
   });
@@ -184,12 +181,14 @@ function pantallaRegistro(clave) {
 }
 
 /** Código de verificación enviado por correo (ambos caminos). */
-function pantallaOtp(correo, pedirOtraVez, r0) {
+function pantallaOtp(correo, pedirOtraVez, r0, generico) {
   pantalla(
     '<form class="acc-caja acc-unica" id="fOtp" novalidate autocomplete="off">' +
       '<span class="acc-etq">Verificación</span>' +
       '<h3>Revisa tu correo</h3>' +
-      '<p>Se te ha enviado un código de verificación al correo <b>' + esc(correo) + '</b>.</p>' +
+      (generico
+        ? '<p>Si tu correo <b>' + esc(correo) + '</b> está registrado para este curso, te llegará un código de verificación.</p>'
+        : '<p>Se te ha enviado un código de verificación al correo <b>' + esc(correo) + '</b>.</p>') +
       '<p class="acc-nota">El código vence en 15 minutos. Si no lo ves, revisa tu carpeta de spam o correo no deseado.</p>' +
       '<label for="inOtp">Código de verificación</label>' +
       '<input id="inOtp" class="acc-otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" required>' +
@@ -219,7 +218,7 @@ function pantallaOtp(correo, pedirOtraVez, r0) {
     let r;
     try { r = await pedirOtraVez(); } catch (e) { r = { estado: 'red' }; }
     const msg = f.querySelector('.acc-msg');
-    if (r && r.estado === 'enviado') { msg.innerHTML = '<span class="acc-ok">Te enviamos un nuevo código.</span>'; esperar(r.reenviar || 45); }
+    if (r && r.estado === 'enviado') { msg.innerHTML = '<span class="acc-ok">' + (generico ? 'Si tu correo está registrado, te llegará un nuevo código.' : 'Te enviamos un nuevo código.') + '</span>'; esperar(r.reenviar || 45); }
     else { error(f, r); esperar((r && r.segundos) || 15); }
   });
 
