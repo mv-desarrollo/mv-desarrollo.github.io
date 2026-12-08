@@ -2,20 +2,20 @@
    Curso (curso.html?id=…)
    Todos los cursos requieren acceso. Dos caminos:
      1) "Introducir código": clave de UN solo uso que entrega M&V.
-        Después se registra un correo (se confirma con un código
-        de verificación) para poder volver a entrar.
+        Después se registra un correo y se entra de inmediato; con
+        ese correo se puede volver a entrar.
      2) "Introducir correo": para quien ya registró su correo;
         se envía un código de verificación (vence en 15 min).
    El acceso dura 30 días desde el primer ingreso. Todo se valida
    en el servidor (Apps Script); aquí solo se guarda un token
    firmado y temporal para no pedir el código en cada recarga.
    ========================================================= */
-import { MV } from '../config.js?v=20261213';
-import { esc, urlWhatsApp } from '../nucleo/utilidades.js?v=20261213';
+import { MV } from '../config.js?v=20261214';
+import { esc, urlWhatsApp } from '../nucleo/utilidades.js?v=20261214';
 import { abrirCurso, validarCodigo, registrarCorreo, ingresarConCorreo, verificarCodigo,
-         pedirDiapositiva, aImagen } from '../cursos/api.js?v=20261213';
-import { crearVisor } from '../cursos/visor.js?v=20261213';
-import { protegerContenido } from '../cursos/proteccion.js?v=20261213';
+         pedirDiapositiva, aImagen } from '../cursos/api.js?v=20261214';
+import { crearVisor } from '../cursos/visor.js?v=20261214';
+import { protegerContenido } from '../cursos/proteccion.js?v=20261214';
 
 const zona = document.getElementById('zonaCurso');
 const titulo = document.getElementById('tituloCurso');
@@ -162,8 +162,8 @@ function pantallaRegistro(clave) {
       '<p class="acc-aviso">El código introducido es de un uso, para poder ingresar de nuevo a este curso en el futuro por favor registra el correo asociado para garantizar tu acceso.</p>' +
       '<label for="inRegistro">Correo electrónico</label>' +
       '<input id="inRegistro" type="email" maxlength="120" placeholder="tu@correo.com" autocomplete="email" spellcheck="false" required>' +
-      '<p class="acc-nota">Te enviaremos un código de verificación a este correo para confirmarlo. Tu acceso dura 30 días a partir de hoy.</p>' +
-      '<button class="btn btn-oro" type="submit">Registrar correo</button>' +
+      '<p class="acc-nota">Revisa que esté bien escrito: con este correo podrás volver a entrar (te enviaremos un código de verificación cada vez). Tu acceso dura 30 días a partir de hoy.</p>' +
+      '<button class="btn btn-oro" type="submit">Registrar e ingresar</button>' +
       '<div class="acc-acciones"><button type="button" class="acc-link" id="volver">← Volver</button></div>' +
       '<p class="acc-msg" role="alert"></p>' +
     '</form>');
@@ -173,9 +173,8 @@ function pantallaRegistro(clave) {
     ev.preventDefault();
     const correo = f.inRegistro.value.trim().toLowerCase();
     if (!RE_CORREO.test(correo)) { error(f, { estado: 'correo_invalido' }); return; }
-    const pedir = () => registrarCorreo(id, clave, correo);
-    const r = await enviar(f, 'Enviando código…', pedir);
-    if (r && (r.estado === 'enviado' || r.estado === 'espera_reenvio')) pantallaOtp(correo, pedir, r);
+    const r = await enviar(f, 'Registrando…', () => registrarCorreo(id, clave, correo));
+    if (r && r.estado === 'ok' && r.token && r.curso) { guardarToken(r.token); abrirVisor(r); }
     else error(f, r);
   });
 }

@@ -1,5 +1,5 @@
 /* Ligas de WhatsApp dentro del contenido: <a data-wa="mensaje">…</a> */
-import { urlWhatsApp } from '../nucleo/utilidades.js?v=20261213';
+import { urlWhatsApp } from '../nucleo/utilidades.js?v=20261214';
 
 export function iniciarLigasWhatsApp(C) {
   document.querySelectorAll('[data-wa]').forEach((a) => {

@@ -4,8 +4,8 @@
    administración (títulos, liga de Drive y orden) y la hoja
    "Accesos" controla quién puede entrar (clave de un uso + correo).
    ========================================================= */
-import { MV } from '../config.js?v=20261213';
-import { consultarApi } from '../nucleo/utilidades.js?v=20261213';
+import { MV } from '../config.js?v=20261214';
+import { consultarApi } from '../nucleo/utilidades.js?v=20261214';
 
 const API = MV.apiCursos || MV.apiVerificacion;
 
@@ -31,7 +31,7 @@ export function validarCodigo(id, codigo) {
   return consultarApi(API, { accion: 'acc_codigo', id, codigo });
 }
 
-/** Liga un correo a la clave: envía un código de verificación a ese correo. */
+/** Liga un correo a la clave y abre el curso: devuelve { token, curso }. */
 export function registrarCorreo(id, codigo, correo) {
   return consultarApi(API, { accion: 'acc_registrar', id, codigo, correo }, 30000);
 }
