@@ -27,7 +27,7 @@
 .menu a.activo::after { content: ""; position: absolute; left: 9px; right: 9px; bottom: 3px; height: 2px; background: var(--oro); }
 .menu .btn { padding: 11px 18px; margin-left: 10px; font-size: 13.5px; color: #fff; }
 .menu .btn:hover { color: #fff; }
-.hamburguesa { display: none; background: none; border: 1px solid var(--linea); border-radius: 10px; width: 46px; height: 46px; cursor: pointer; color: var(--navy); }
+.hamburguesa { display: none; margin-left: auto; background: none; border: 1px solid var(--linea); border-radius: 10px; width: 46px; height: 46px; cursor: pointer; color: var(--navy); }
 .hamburguesa svg { width: 22px; height: 22px; margin: auto; }
 
 /* Encabezado transparente sobre el video de portada */
@@ -69,8 +69,14 @@ body.transparente #encabezado:not(.desplazado):not(.menu-abierto) .hamburguesa {
 .visor img { max-height: 92vh; width: auto; border-radius: 10px; }
 
 /* ---------- Responsivo ---------- */
-/* Con 7 secciones el menú completo necesita ~1230 px: debajo de 1280 px se usa el menú móvil */
-@media (max-width: 1280px) {
+/* Con 7 secciones el menú completo necesita ~1230 px con el texto de la marca.
+   Entre 1101 y 1340 px se oculta ese texto (queda el logotipo) para que el menú quepa;
+   debajo de 1100 px se usa el menú móvil (hamburguesa, alineada a la derecha). */
+@media (max-width: 1340px) and (min-width: 1101px) {
+  .nav .marca-txt { display: none; }
+}
+@media (max-width: 1100px) {
+  .nav nav { margin-left: -20px; }  /* el <nav> queda vacío: sin el espacio de separación */
   .hamburguesa { display: grid; }
   .menu { position: absolute; left: 0; right: 0; top: 100%; background: #fff; flex-direction: column; align-items: stretch; padding: 10px 20px 20px; gap: 2px; border-bottom: 1px solid var(--linea); box-shadow: 0 16px 30px rgba(4,35,74,.14); display: none; max-height: calc(100vh - 80px); overflow: auto; }
   .menu.abierto { display: flex; }

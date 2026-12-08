@@ -29,7 +29,7 @@ Sitio estático publicado con **GitHub Pages** (gratis, con HTTPS): https://mv-d
 ## Cambios frecuentes
 - **Agregar Facebook / Instagram / LinkedIn:** edita `js/config.js` y pega la URL entre comillas. Se muestran solos en la barra superior y el pie.
 - **Cambiar un video:** reemplaza el archivo en `video/` conservando el mismo nombre (MP4, H.264, sin audio, idealmente < 3 MB). Si cambias la escena, reemplaza también la imagen `.webp` con el mismo nombre.
-- Después de cambiar CSS o JS, sube el número `?v=20261207` en los `<script>`/`<link>` de las páginas para que los navegadores carguen la versión nueva (los módulos importados se actualizan en ~10 min por la caché de GitHub Pages).
+- Después de cambiar CSS o JS, sube el número `?v=20261208` en los `<script>`/`<link>` de las páginas para que los navegadores carguen la versión nueva (los módulos importados se actualizan en ~10 min por la caché de GitHub Pages).
 - **Agregar una sección al menú:** edita `js/nucleo/enlaces.js`.
 - Cada cambio que guardes en GitHub se publica en 1–2 minutos.
 

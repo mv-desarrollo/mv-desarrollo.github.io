@@ -19,6 +19,27 @@ export function urlWhatsApp(C, msg) {
 }
 
 /**
+ * Consulta al Apps Script SIN cookies (fetch con credentials: 'omit').
+ * Así no importa con qué cuenta de Google haya iniciado sesión el visitante:
+ * una cuenta de trabajo (Google Workspace) puede tener bloqueado Apps Script
+ * y hacer fallar la consulta. Si fetch falla, se intenta por JSONP.
+ */
+export async function consultarApi(base, params, espera = 20000) {
+  const q = new URLSearchParams(Object.assign({ formato: 'json' }, params));
+  const ctrl = 'AbortController' in window ? new AbortController() : null;
+  const t = setTimeout(() => ctrl && ctrl.abort(), espera);
+  try {
+    const r = await fetch(base + '?' + q.toString(), { credentials: 'omit', cache: 'no-store', signal: ctrl ? ctrl.signal : undefined });
+    if (!r.ok) throw new Error('http ' + r.status);
+    return await r.json();
+  } catch (e) {
+    return jsonp(base, params, espera);
+  } finally {
+    clearTimeout(t);
+  }
+}
+
+/**
  * Consulta JSONP al Apps Script: funciona aunque el navegador bloquee
  * peticiones entre dominios (script.google.com no envía CORS a GitHub Pages).
  * @param {string} base  URL /exec del Apps Script

@@ -3,7 +3,7 @@
    Consulta el registro (Apps Script, JSONP) y muestra el resultado.
    ========================================================= */
 import { MV } from '../config.js';
-import { esc, jsonp } from '../nucleo/utilidades.js';
+import { esc, consultarApi } from '../nucleo/utilidades.js';
 import { dibujarConstancia } from './constancia.js';
 
 const caja = document.getElementById('resultado');
@@ -92,7 +92,7 @@ function verificar(entrada, actualizarUrl) {
   input.value = codigo;
   btn.disabled = true;
   pintarCargando();
-  jsonp(MV.apiVerificacion, { cert: codigo }).then((r) => {
+  consultarApi(MV.apiVerificacion, { cert: codigo }).then((r) => {
     // Errores al pintar se distinguen de errores de red
     try {
       if (actualizarUrl && r && r.codigo) history.replaceState(null, '', '?c=' + encodeURIComponent(r.codigo));

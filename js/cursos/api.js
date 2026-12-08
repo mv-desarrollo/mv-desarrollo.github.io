@@ -4,13 +4,13 @@
    administración: títulos, liga de Drive, clave y orden.
    ========================================================= */
 import { MV } from '../config.js';
-import { jsonp } from '../nucleo/utilidades.js';
+import { consultarApi } from '../nucleo/utilidades.js';
 
 const API = MV.apiCursos || MV.apiVerificacion;
 
 /** Lista de cursos publicados: [{ id, titulo, descripcion, norma, total, protegido }] */
 export function listarCursos() {
-  return jsonp(API, { accion: 'cursos' });
+  return consultarApi(API, { accion: 'cursos' });
 }
 
 /**
@@ -20,7 +20,7 @@ export function listarCursos() {
 export function abrirCurso(id, clave) {
   const p = { accion: 'curso', id };
   if (clave) p.clave = clave;
-  return jsonp(API, p);
+  return consultarApi(API, p);
 }
 
 /**
@@ -31,7 +31,7 @@ export async function pedirDiapositiva(id, n, token, intentos = 4) {
   let espera = 800;
   for (let i = 0; i < intentos; i++) {
     try {
-      const r = await jsonp(API, { accion: 'diapositiva', id, n: String(n), token }, 45000);
+      const r = await consultarApi(API, { accion: 'diapositiva', id, n: String(n), token }, 45000);
       if (r && r.estado === 'ok' && r.img) return r;
       if (r && (r.estado === 'token_invalido' || r.estado === 'no_encontrado')) throw Object.assign(new Error(r.estado), { definitivo: true });
     } catch (e) {
