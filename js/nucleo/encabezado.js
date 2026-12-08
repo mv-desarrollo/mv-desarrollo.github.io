@@ -2,10 +2,10 @@
    Encabezado: barra superior, logotipo y menú (con menú móvil)
    Se dibuja dentro de <div id="encabezado"></div>
    ========================================================= */
-import { ICO } from './iconos.js?v=20261210';
-import { ENLACES } from './enlaces.js?v=20261210';
-import { redes } from './redes.js?v=20261210';
-import { esc } from './utilidades.js?v=20261210';
+import { ICO } from './iconos.js?v=20261211';
+import { ENLACES } from './enlaces.js?v=20261211';
+import { redes } from './redes.js?v=20261211';
+import { esc } from './utilidades.js?v=20261211';
 
 export function montarEncabezado(C, pagina) {
   const enc = document.getElementById('encabezado');

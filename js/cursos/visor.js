@@ -6,8 +6,8 @@
    · Zoom (botones, Ctrl + rueda, teclas + / −) con desplazamiento.
    Las diapositivas se dibujan en <canvas> con marca de agua.
    ========================================================= */
-import { esc } from '../nucleo/utilidades.js?v=20261210';
-import { marcaDeAgua } from './proteccion.js?v=20261210';
+import { esc } from '../nucleo/utilidades.js?v=20261211';
+import { marcaDeAgua } from './proteccion.js?v=20261211';
 
 const ZOOM_MIN = 0.5, ZOOM_MAX = 4, ZOOM_PASO = 0.25;
 const SIMULTANEAS = 3;   // diapositivas que se piden a la vez
@@ -34,7 +34,7 @@ export function crearVisor(raiz, curso, obtener) {
   const proporcion = Number(curso.proporcion) > 0 ? Number(curso.proporcion) : 16 / 9;
   const marca = 'M&V · ' + (curso.titulo || 'Curso');
 
-  let modo = 'diapositivas';
+  let modo = 'desplazamiento';   // vista inicial: todas las diapositivas en columna
   let actual = Math.min(total, Math.max(1, parseInt((location.hash.match(/d=(\d+)/) || [])[1], 10) || 1));
   let zoom = 1;
 
@@ -43,8 +43,8 @@ export function crearVisor(raiz, curso, obtener) {
       '<div class="visor-barra">' +
         '<p class="vb-titulo" title="' + esc(curso.titulo) + '">' + esc(curso.titulo) + '</p>' +
         '<div class="vb-grupo vb-modo" role="group" aria-label="Forma de ver">' +
-          '<button type="button" data-modo="diapositivas" aria-pressed="true">' + SVG.diapo + '<span>Diapositivas</span></button>' +
-          '<button type="button" data-modo="desplazamiento" aria-pressed="false">' + SVG.lista + '<span>Desplazamiento</span></button>' +
+          '<button type="button" data-modo="diapositivas" aria-pressed="false">' + SVG.diapo + '<span>Diapositivas</span></button>' +
+          '<button type="button" data-modo="desplazamiento" aria-pressed="true">' + SVG.lista + '<span>Desplazamiento</span></button>' +
         '</div>' +
         '<div class="vb-grupo" role="group" aria-label="Navegación">' +
           '<button type="button" data-acc="ant" aria-label="Diapositiva anterior">' + SVG.ant + '</button>' +
@@ -279,6 +279,24 @@ export function crearVisor(raiz, curso, obtener) {
     ev.preventDefault();
     aplicarZoom(zoom * (ev.deltaY < 0 ? 1.1 : 1 / 1.1));
   }, { passive: false });
+
+  // Clic como en PowerPoint (modo diapositivas): mitad derecha avanza, tercio izquierdo regresa.
+  // El cursor muestra la dirección.
+  function ladoDelClic(ev) {
+    const r = escenario.getBoundingClientRect();
+    return (ev.clientX - r.left) < r.width * 0.35 ? -1 : 1;
+  }
+  escenario.addEventListener('click', (ev) => {
+    if (modo !== 'diapositivas' || ev.target.closest('.error-d')) return;
+    ir(actual + ladoDelClic(ev));
+    caja.focus({ preventScroll: true });
+  });
+  escenario.addEventListener('mousemove', (ev) => {
+    if (modo !== 'diapositivas') { escenario.style.cursor = ''; return; }
+    const lado = ladoDelClic(ev);
+    const bloqueado = (lado < 0 && actual <= 1) || (lado > 0 && actual >= total);
+    escenario.style.cursor = bloqueado ? 'default' : (lado < 0 ? 'w-resize' : 'e-resize');
+  });
 
   // Deslizar en celular (modo diapositivas, sin zoom)
   let toque = null;

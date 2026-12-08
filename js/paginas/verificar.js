@@ -2,9 +2,9 @@
    Verificación de constancias M&V (verificar.html)
    Consulta el registro (Apps Script, JSONP) y muestra el resultado.
    ========================================================= */
-import { MV } from '../config.js?v=20261210';
-import { esc, consultarApi } from '../nucleo/utilidades.js?v=20261210';
-import { dibujarConstancia } from './constancia.js?v=20261210';
+import { MV } from '../config.js?v=20261211';
+import { esc, consultarApi } from '../nucleo/utilidades.js?v=20261211';
+import { dibujarConstancia } from './constancia.js?v=20261211';
 
 const caja = document.getElementById('resultado');
 const form = document.getElementById('formBuscar');

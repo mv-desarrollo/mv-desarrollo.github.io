@@ -3,8 +3,8 @@
    La hoja "Cursos" del registro de constancias es el panel de
    administración: títulos, liga de Drive, clave y orden.
    ========================================================= */
-import { MV } from '../config.js?v=20261210';
-import { consultarApi } from '../nucleo/utilidades.js?v=20261210';
+import { MV } from '../config.js?v=20261211';
+import { consultarApi } from '../nucleo/utilidades.js?v=20261211';
 
 const API = MV.apiCursos || MV.apiVerificacion;
 
