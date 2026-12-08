@@ -30,7 +30,7 @@ Sitio estático publicado con **GitHub Pages** (gratis, con HTTPS): https://mv-d
 - **Agregar Facebook / Instagram / LinkedIn:** edita `js/config.js` y pega la URL entre comillas. Se muestran solos en la barra superior y el pie.
 - **Cambiar un video:** reemplaza el archivo en `video/` conservando el mismo nombre (MP4, H.264, sin audio, idealmente < 3 MB). Si cambias la escena, reemplaza también la imagen `.webp` con el mismo nombre.
 - Después de cambiar CSS o JS, cambia el número de versión `?v=AAAAMMDD` en **todos** los archivos (HTML y los `import` de `js/`), por ejemplo:
-  `grep -rl "v=20261209" . | xargs sed -i 's/v=20261209/v=20261215/g'`. Así ningún navegador se queda con código viejo.
+  `grep -rl "v=20261210" . | xargs sed -i 's/v=20261210/v=20261215/g'`. Así ningún navegador se queda con código viejo.
 - **Agregar una sección al menú:** edita `js/nucleo/enlaces.js`.
 - Cada cambio que guardes en GitHub se publica en 1–2 minutos.
 

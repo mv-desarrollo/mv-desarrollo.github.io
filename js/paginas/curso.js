@@ -2,10 +2,10 @@
    Curso (curso.html?id=…): pide el curso, solicita la clave de
    acceso si la tiene y abre el visor protegido de diapositivas.
    ========================================================= */
-import { esc } from '../nucleo/utilidades.js?v=20261209';
-import { abrirCurso, pedirDiapositiva, aImagen } from '../cursos/api.js?v=20261209';
-import { crearVisor } from '../cursos/visor.js?v=20261209';
-import { protegerContenido } from '../cursos/proteccion.js?v=20261209';
+import { esc } from '../nucleo/utilidades.js?v=20261210';
+import { abrirCurso, pedirDiapositiva, aImagen } from '../cursos/api.js?v=20261210';
+import { crearVisor } from '../cursos/visor.js?v=20261210';
+import { protegerContenido } from '../cursos/proteccion.js?v=20261210';
 
 const zona = document.getElementById('zonaCurso');
 const titulo = document.getElementById('tituloCurso');
@@ -37,7 +37,8 @@ function pedirClave(mensaje) {
 function iniciar(clave) {
   if (!id) { estado('aviso', '?', 'Curso no indicado', 'Vuelva a la <a href="cursos.html">lista de cursos</a> y elija uno.'); return; }
   estado('cargando', '↻', 'Abriendo curso…', 'Preparando la presentación.');
-  abrirCurso(id, clave).then((r) => {
+  // Un reintento automático: el Apps Script a veces tarda en "despertar"
+  abrirCurso(id, clave).catch(() => abrirCurso(id, clave)).then((r) => {
     const e = r && r.estado;
     if (e === 'requiere_clave') { pedirClave(); return; }
     if (e === 'clave_incorrecta') { pedirClave('La clave no es correcta. Revísela e inténtelo de nuevo.'); return; }
@@ -52,7 +53,8 @@ function iniciar(clave) {
     visor = crearVisor(zona, c, (n) =>
       pedirDiapositiva(c.id, n, r.token).then((d) => aImagen(d.img, d.tipo || 'image/jpeg')));
   }, () => {
-    estado('aviso', '!', 'No pudimos abrir el curso', 'Revise su conexión e inténtelo de nuevo en unos segundos.');
+    estado('aviso', '!', 'No pudimos abrir el curso', 'Revise su conexión e inténtelo de nuevo en unos segundos. <button type="button" class="btn btn-navy btn-sm" id="reintentar">Reintentar</button>');
+    document.getElementById('reintentar').addEventListener('click', () => iniciar(clave));
   });
 }
 

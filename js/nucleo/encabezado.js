@@ -2,10 +2,10 @@
    Encabezado: barra superior, logotipo y menú (con menú móvil)
    Se dibuja dentro de <div id="encabezado"></div>
    ========================================================= */
-import { ICO } from './iconos.js?v=20261209';
-import { ENLACES } from './enlaces.js?v=20261209';
-import { redes } from './redes.js?v=20261209';
-import { esc } from './utilidades.js?v=20261209';
+import { ICO } from './iconos.js?v=20261210';
+import { ENLACES } from './enlaces.js?v=20261210';
+import { redes } from './redes.js?v=20261210';
+import { esc } from './utilidades.js?v=20261210';
 
 export function montarEncabezado(C, pagina) {
   const enc = document.getElementById('encabezado');
@@ -46,7 +46,13 @@ export function montarEncabezado(C, pagina) {
     if (ev.key === 'Escape' && menu.classList.contains('abierto')) { cerrar(); hamb.focus(); }
   });
 
-  const alScroll = () => enc.classList.toggle('desplazado', window.scrollY > 24);
+  // Al ocultarse la barra superior la página se acorta y el scroll "salta": con un solo
+  // umbral el encabezado entraba en un ciclo (vibraba). Se usan dos umbrales separados.
+  const alScroll = () => {
+    const y = window.scrollY;
+    if (!enc.classList.contains('desplazado') && y > 80) enc.classList.add('desplazado');
+    else if (enc.classList.contains('desplazado') && y < 8) enc.classList.remove('desplazado');
+  };
   window.addEventListener('scroll', alScroll, { passive: true });
   alScroll();
 }

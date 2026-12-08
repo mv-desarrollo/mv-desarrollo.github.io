@@ -1,5 +1,5 @@
 /* Ampliar imágenes a pantalla completa: <img data-ampliar> */
-import { esc } from '../nucleo/utilidades.js?v=20261209';
+import { esc } from '../nucleo/utilidades.js?v=20261210';
 
 export function iniciarAmpliarImagen() {
   document.querySelectorAll('img[data-ampliar]').forEach((img) => {
