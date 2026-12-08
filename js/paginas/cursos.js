@@ -3,8 +3,8 @@
    Los títulos, descripciones y el orden se administran en la
    pestaña "Cursos" de la hoja de constancias.
    ========================================================= */
-import { esc } from '../nucleo/utilidades.js?v=20261211';
-import { listarCursos } from '../cursos/api.js?v=20261211';
+import { esc } from '../nucleo/utilidades.js?v=20261212';
+import { listarCursos } from '../cursos/api.js?v=20261212';
 
 const caja = document.getElementById('listaCursos');
 
@@ -19,7 +19,7 @@ function tarjeta(c) {
   return '<a class="curso-card revelar visto" href="curso.html?id=' + encodeURIComponent(c.id) + '">' +
     '<div class="cc-cab">' +
       (c.norma ? '<span class="cc-norma">' + esc(c.norma) + '</span>' : '<span></span>') +
-      (c.protegido ? '<span class="cc-clave" title="Requiere clave de acceso">' + ICO_CANDADO + 'Con clave</span>' : '') +
+      (c.protegido ? '<span class="cc-clave" title="Requiere código de acceso o correo registrado">' + ICO_CANDADO + 'Acceso con código</span>' : '') +
     '</div>' +
     '<h3>' + esc(c.titulo) + '</h3>' +
     (c.descripcion ? '<p>' + esc(c.descripcion) + '</p>' : '') +

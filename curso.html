@@ -5,13 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Curso | M&amp;V Desarrollo y Productividad Empresarial</title>
   <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://script.google.com https://script.googleusercontent.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#04234A">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-  <link rel="stylesheet" href="css/base.css?v=20261211">
-  <link rel="stylesheet" href="css/layout.css?v=20261211">
-  <link rel="stylesheet" href="css/componentes.css?v=20261211">
-  <link rel="stylesheet" href="css/paginas/cursos.css?v=20261211">
+  <link rel="stylesheet" href="css/base.css?v=20261212">
+  <link rel="stylesheet" href="css/layout.css?v=20261212">
+  <link rel="stylesheet" href="css/componentes.css?v=20261212">
+  <link rel="stylesheet" href="css/paginas/cursos.css?v=20261212">
 </head>
 <body data-pagina="cursos" class="pagina-curso">
   <div id="encabezado"></div>
@@ -20,7 +22,7 @@
     <div class="curso-cab"><div class="in">
       <p class="migas"><a href="index.html">Inicio</a> / <a href="cursos.html">Cursos</a></p>
       <h1 id="tituloCurso">Curso</h1>
-      <p class="curso-ayuda">Desplácese hacia abajo para leer · En <b>Diapositivas</b> haga clic a la derecha o izquierda (o use las flechas) para avanzar o regresar · <b>+</b> / <b>−</b> para el tamaño · <b>F</b> para pantalla completa.</p>
+      <p class="curso-ayuda" id="ayudaCurso" hidden>Desplácese hacia abajo para leer · En <b>Diapositivas</b> haga clic a la derecha o izquierda (o use las flechas) para avanzar o regresar · <b>+</b> / <b>−</b> para el tamaño · <b>F</b> para pantalla completa. <button type="button" class="curso-salir" id="salirCurso" hidden>Cerrar sesión en este dispositivo</button></p>
     </div></div>
     <section class="curso-zona" id="zonaCurso" aria-live="polite"></section>
     <noscript><p class="in">Para ver el curso es necesario activar JavaScript.</p></noscript>
@@ -28,7 +30,7 @@
 
   <div id="pie"></div>
 
-  <script type="module" src="js/sitio.js?v=20261211"></script>
-  <script type="module" src="js/paginas/curso.js?v=20261211"></script>
+  <script type="module" src="js/sitio.js?v=20261212"></script>
+  <script type="module" src="js/paginas/curso.js?v=20261212"></script>
 </body>
 </html>

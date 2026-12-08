@@ -36,11 +36,23 @@ Sitio estático publicado con **GitHub Pages** (gratis, con HTTPS) en el dominio
 
 ## Cursos (administración)
 Se administran en la pestaña **Cursos** de la hoja de constancias: título, descripción, norma,
-liga de la presentación en Google Drive (PowerPoint o Presentaciones de Google), Publicado (Sí/No),
-clave de acceso opcional y orden. Menú **Constancias M&V → Cursos → Publicar / actualizar cursos**
+liga de la presentación en Google Drive (PowerPoint o Presentaciones de Google), Publicado (Sí/No)
+y orden. Menú **Constancias M&V → Cursos → Publicar / actualizar cursos**
 convierte las diapositivas en imágenes privadas. Se actualiza solo cuando se usa ese menú (cambiaste la liga
 o subiste una nueva versión del archivo en Drive).
 La liga de cada curso es `curso.html?id=<ID>`.
+
+### Accesos (quién puede ver cada curso)
+Todos los cursos están bloqueados. La pestaña **Accesos** tiene una fila por clave:
+Curso · Clave · Correo · Accesos · Generada · Primer ingreso · Vence · Último ingreso · Estado.
+- **Generar claves:** menú **Constancias M&V → Cursos → Generar claves de acceso**. Llena las filas que
+  tienen curso y no tienen clave, o pregunta el curso y cuántas claves crear. Cada clave es de **un solo uso**.
+- **Primera vez:** la persona escribe la clave → registra su correo → recibe un código de verificación
+  (vence en 15 min) → entra. El correo queda ligado a la clave y el acceso dura **30 días** desde ese día.
+- **Después:** "Introducir correo" → código de verificación → entra (el contador "Accesos" sube en cada ingreso).
+- **Quitar acceso:** pon "Bloqueado" en Estado. **Dar acceso sin clave de un uso:** captura curso, una clave y el correo a mano.
+- Los correos salen de **mvemsoporte@gmail.com** mediante el Apps Script «Remitente correos M&V (no borrar)»
+  de esa cuenta; solo acepta peticiones firmadas por el Apps Script de la hoja.
 
 ## Formulario de contacto
 No guarda datos: arma el mensaje y lo abre en WhatsApp (o en el correo) del usuario para que lo envíe.

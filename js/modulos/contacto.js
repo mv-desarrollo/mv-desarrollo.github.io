@@ -3,7 +3,7 @@
    arma el mensaje y lo abre en WhatsApp o en el correo.
    Preselección por URL: index.html?norma=ISO%209001#contacto
    ========================================================= */
-import { urlWhatsApp } from '../nucleo/utilidades.js?v=20261211';
+import { urlWhatsApp } from '../nucleo/utilidades.js?v=20261212';
 
 export function iniciarContacto(C) {
   const form = document.getElementById('formContacto');

@@ -2,7 +2,7 @@
    Videos de fondo: se cargan y reproducen solo cuando están en
    pantalla (<video data-auto>) y botón de pausa (data-pausa="id").
    ========================================================= */
-import { ICO } from '../nucleo/iconos.js?v=20261211';
+import { ICO } from '../nucleo/iconos.js?v=20261212';
 
 export function iniciarVideos() {
   let menosMov = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
