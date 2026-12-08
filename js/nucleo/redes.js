@@ -1,6 +1,6 @@
 /* Ligas a WhatsApp, correo y redes sociales (barra superior y pie) */
-import { ICO } from './iconos.js';
-import { esc, urlWhatsApp } from './utilidades.js';
+import { ICO } from './iconos.js?v=20261209';
+import { esc, urlWhatsApp } from './utilidades.js?v=20261209';
 
 export function redes(C, lugar) {
   let h = '';

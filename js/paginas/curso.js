@@ -2,10 +2,10 @@
    Curso (curso.html?id=…): pide el curso, solicita la clave de
    acceso si la tiene y abre el visor protegido de diapositivas.
    ========================================================= */
-import { esc } from '../nucleo/utilidades.js';
-import { abrirCurso, pedirDiapositiva, aImagen } from '../cursos/api.js';
-import { crearVisor } from '../cursos/visor.js';
-import { protegerContenido } from '../cursos/proteccion.js';
+import { esc } from '../nucleo/utilidades.js?v=20261209';
+import { abrirCurso, pedirDiapositiva, aImagen } from '../cursos/api.js?v=20261209';
+import { crearVisor } from '../cursos/visor.js?v=20261209';
+import { protegerContenido } from '../cursos/proteccion.js?v=20261209';
 
 const zona = document.getElementById('zonaCurso');
 const titulo = document.getElementById('tituloCurso');

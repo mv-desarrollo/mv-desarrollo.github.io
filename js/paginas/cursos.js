@@ -3,8 +3,8 @@
    Los títulos, descripciones y el orden se administran en la
    pestaña "Cursos" de la hoja de constancias.
    ========================================================= */
-import { esc } from '../nucleo/utilidades.js';
-import { listarCursos } from '../cursos/api.js';
+import { esc } from '../nucleo/utilidades.js?v=20261209';
+import { listarCursos } from '../cursos/api.js?v=20261209';
 
 const caja = document.getElementById('listaCursos');
 
