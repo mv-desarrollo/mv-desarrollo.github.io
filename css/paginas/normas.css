@@ -1,0 +1,44 @@
+/* =========================================================
+   M&V Desarrollo y Productividad Empresarial
+   Normas (normas.html)
+   Categorías y definiciones de cada norma.
+   ========================================================= */
+
+.categoria { margin-bottom: 72px; }
+.categoria[hidden] { display: none; }
+.cat-cab { position: relative; border-radius: var(--radio); overflow: hidden; color: #fff; min-height: 220px; display: flex; align-items: flex-end; margin-bottom: 26px; background: var(--navy-900); }
+.cat-cab video, .cat-cab img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cat-cab::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(1,16,46,.92) 0%, rgba(2,27,61,.7) 45%, rgba(4,35,74,.1) 100%); }
+.cat-cab .txt { position: relative; z-index: 2; padding: 34px 38px; max-width: 640px; }
+.cat-cab h2 { font-size: clamp(24px, 2.8vw, 32px); font-weight: 800; }
+.cat-cab p { margin: 8px 0 0; color: #D6DDEC; }
+.normas-def { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+.norma-def { background: #fff; border: 1px solid var(--linea); border-radius: var(--radio); padding: 30px 30px 26px; box-shadow: var(--sombra); display: flex; flex-direction: column; scroll-margin-top: 170px; }
+.norma-def:target { border-color: var(--oro); box-shadow: 0 0 0 3px rgba(197,146,60,.25), var(--sombra); }
+.norma-def .cab { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 6px; }
+.norma-def .codigo { font: 800 22px var(--hd); color: var(--navy); }
+.norma-def .version { flex: none; font: 700 11.5px var(--hd); letter-spacing: 1px; color: var(--oro-osc); background: var(--oro-claro); border-radius: 999px; padding: 6px 11px; white-space: nowrap; }
+.norma-def .version.nueva { background: var(--navy); color: var(--oro-3); }
+.norma-def .nombre-n { font-weight: 700; color: #3C4558; margin-bottom: 14px; font-size: 15.5px; }
+.norma-def p { color: #3C4558; font-size: 15.5px; margin-bottom: 12px; }
+.norma-def h4 { font: 700 12px var(--hd); letter-spacing: 1.6px; text-transform: uppercase; color: var(--oro); margin: 8px 0 8px; }
+.norma-def ul { margin: 0 0 14px; padding: 0; list-style: none; }
+.norma-def li { position: relative; padding-left: 22px; margin: 6px 0; font-size: 15px; color: #3C4558; }
+.norma-def li::before { content: ""; position: absolute; left: 0; top: 8px; width: 11px; height: 6px; border-left: 2px solid var(--oro); border-bottom: 2px solid var(--oro); transform: rotate(-45deg); }
+.norma-def details { border-top: 1px solid var(--linea); padding-top: 12px; margin-top: 4px; }
+.norma-def summary { cursor: pointer; font: 700 14px var(--hd); color: var(--navy); list-style: none; display: flex; align-items: center; gap: 8px; }
+.norma-def summary::-webkit-details-marker { display: none; }
+.norma-def summary::before { content: "+"; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--oro-claro); color: var(--oro-osc); font-size: 16px; }
+.norma-def details[open] summary::before { content: "–"; }
+.norma-def details > div { padding-top: 12px; }
+.norma-def .acciones-n { margin-top: auto; padding-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; }
+.nota-version { background: var(--oro-claro); border-left: 3px solid var(--oro); padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: 14px !important; color: #5B4A22 !important; }
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 1000px) {
+  .normas-def { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .cat-cab .txt { padding: 26px 22px; }
+  .norma-def { padding: 24px 20px; }
+}

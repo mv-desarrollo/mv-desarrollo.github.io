@@ -1,0 +1,45 @@
+/* =========================================================
+   M&V Desarrollo y Productividad Empresarial
+   Verificación de constancias (verificar.html)
+   Buscador, resultado y constancia en lienzo.
+   ========================================================= */
+
+/* ---------- Verificación de constancias ---------- */
+.buscar { margin-top: 30px; max-width: 640px; }
+.fila-b { display: flex; gap: 10px; background: #fff; padding: 8px; border-radius: 999px; box-shadow: 0 16px 40px rgba(0,0,0,.25); }
+.fila-b input { flex: 1; min-width: 0; border: 0; padding: 12px 18px; font: 600 17px var(--hd); color: var(--navy); letter-spacing: .5px; border-radius: 999px; }
+.fila-b input::placeholder { color: #A5ADBC; letter-spacing: 1px; }
+.fila-b input:focus { outline: none; }
+.ayuda { font-size: 14px; color: #C9D2E4; margin: 12px 4px 0; }
+.resultado { padding: 56px 0 96px; background: var(--fondo); min-height: 340px; }
+.titular { padding: 24px 26px; border-bottom: 1px solid var(--linea); }
+.etq { font-size: 11.5px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--gris); margin: 0 0 3px; }
+.nombre { font: 800 26px var(--hd); color: var(--navy); margin: 0 0 16px; }
+.curso { font-size: 18px; font-weight: 700; margin: 0; }
+.norma-c { font-size: 14.5px; color: var(--gris); margin: 3px 0 0; }
+.datos { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+.dato { padding: 16px 26px; border-bottom: 1px solid var(--linea); }
+.dato p { margin: 0 0 3px; }
+.dato b { display: block; font-size: 15px; }
+.pie-cert { background: var(--oro-claro); padding: 16px 26px; font-size: 13.5px; color: #5B4A22; text-align: right; }
+.pie-cert div { margin: 2px 0; word-break: break-all; }
+.pie-cert code { font: 13px Consolas, "Courier New", monospace; }
+.cert { margin-top: 26px; background: #fff; border: 1px solid var(--linea); border-radius: var(--radio); padding: 22px 26px 26px; box-shadow: var(--sombra); }
+.cert-cab { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.cert-cab h3 { font-size: 17px; color: var(--navy); }
+.cert canvas { width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 18px rgba(4,35,74,.15); background: #fff; display: block; }
+.pasos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.paso { background: #fff; border: 1px solid var(--linea); border-top: 3px solid var(--oro); border-radius: var(--radio); padding: 26px 24px; box-shadow: var(--sombra); }
+.paso .n { font: 800 13px var(--hd); color: var(--oro); letter-spacing: 2px; }
+.paso h3 { font-size: 18px; color: var(--navy); margin: 8px 0 6px; }
+.paso p { margin: 0; font-size: 15px; color: var(--gris); }
+.cert .ayuda { color: var(--gris); }
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 760px) {
+  .pasos { grid-template-columns: 1fr; }
+  .fila-b { flex-wrap: wrap; border-radius: 18px; }
+  .fila-b .btn { flex: 1 1 100%; }
+  .pie-cert { text-align: left; }
+  .nombre { font-size: 21px; }
+}

@@ -16,7 +16,10 @@
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <link rel="preload" href="fonts/montserrat-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/estilos.css?v=20261014">
+  <link rel="stylesheet" href="css/base.css?v=20261207">
+  <link rel="stylesheet" href="css/layout.css?v=20261207">
+  <link rel="stylesheet" href="css/componentes.css?v=20261207">
+  <link rel="stylesheet" href="css/paginas/inicio.css?v=20261207">
 </head>
 <body data-pagina="inicio" class="transparente">
   <div id="encabezado"></div>
@@ -143,7 +146,7 @@
         <h2>Sistemas de gestión adaptados a <span>su sector</span></h2>
         <p>Calidad, ambiente, personas y procesos trabajando juntos para lograr resultados.</p>
       </div>
-      <div class="video-marco revelar" style="aspect-ratio:3/1;margin-bottom:34px">
+      <div class="video-marco panoramico revelar">
         <video data-auto muted loop playsinline preload="none" poster="video/calidad.webp" aria-hidden="true"><source data-src="video/calidad.webm" type="video/webm"><source data-src="video/calidad.mp4" type="video/mp4"></video>
       </div>
       <div class="sectores">
@@ -213,7 +216,7 @@
         <a class="chip-norma" href="normas.html#iso-17025">ISO/IEC 17025 <small>Laboratorios</small></a>
         <a class="chip-norma" href="normas.html#fsc">FSC <small>Cadena de custodia</small></a>
       </div>
-      <p style="text-align:center;margin-top:36px"><a class="btn btn-navy" href="normas.html">Ver definiciones de cada norma</a></p>
+      <p class="txt-centro mt-36"><a class="btn btn-navy" href="normas.html">Ver definiciones de cada norma</a></p>
     </div>
   </section>
 
@@ -222,7 +225,7 @@
     <div class="in">
       <div class="nosotros">
         <div class="texto revelar">
-          <div class="titulo-sec" style="margin-bottom:22px">
+          <div class="titulo-sec mb-22">
             <p class="eyebrow">Bienvenidos</p>
             <h2>M&amp;V Desarrollo y <span>Productividad Empresarial</span></h2>
           </div>
@@ -295,9 +298,9 @@
   <section class="seccion navy" id="camino">
     <div class="in camino">
       <div class="revelar">
-        <div class="titulo-sec" style="margin-bottom:34px">
+        <div class="titulo-sec mb-34">
           <p class="eyebrow">Nuestro camino</p>
-          <h2>Un sueño que <span class="script" style="color:var(--oro-3)">sigue creciendo</span></h2>
+          <h2>Un sueño que <span class="script oro-3">sigue creciendo</span></h2>
           <p>Desde el 16 de octubre de 2015 iniciamos este proyecto con la convicción de aportar valor a las organizaciones a través de sistemas de gestión, con profesionalismo, compromiso y soluciones prácticas.</p>
         </div>
         <ol class="tiempo">
@@ -322,7 +325,7 @@
         <video data-auto muted loop playsinline preload="none" poster="video/capacitacion.webp" aria-hidden="true"><source data-src="video/capacitacion.webm" type="video/webm"><source data-src="video/capacitacion.mp4" type="video/mp4"></video>
       </div>
       <div class="revelar">
-        <div class="titulo-sec" style="margin-bottom:22px">
+        <div class="titulo-sec mb-22">
           <p class="eyebrow">Formación</p>
           <h2>Capacitación especializada para <span>desarrollar competencias</span></h2>
           <p>Fortalecemos a su capital humano con formación soportada en la experiencia de nuestros instructores en la práctica de la consultoría y las auditorías.</p>
@@ -344,7 +347,7 @@
   <section class="banda-video" aria-label="Mejora continua">
     <video data-auto muted loop playsinline preload="none" poster="video/mejora.webp" aria-hidden="true"><source data-src="video/mejora.webm" type="video/webm"><source data-src="video/mejora.mp4" type="video/mp4"></video>
     <div class="in revelar">
-      <p class="eyebrow" style="color:var(--oro-3)">Mejora continua</p>
+      <p class="eyebrow oro-3">Mejora continua</p>
       <h2>Mejora continua para alcanzar <span>nuevas metas</span></h2>
       <p>Para obtener una certificación exitosa le acompañamos desde el diagnóstico hasta el seguimiento de los hallazgos de auditoría.</p>
       <a class="btn btn-oro" href="metodologia.html">Conozca nuestra metodología</a>
@@ -352,7 +355,7 @@
   </section>
 
   <!-- CTA -->
-  <section class="seccion" style="padding-bottom:0">
+  <section class="seccion pb-0">
     <div class="in">
       <div class="cta revelar">
         <div>
@@ -370,7 +373,7 @@
   <section class="seccion" id="contacto">
     <div class="in contacto">
       <div class="contacto-info revelar">
-        <div class="titulo-sec" style="margin-bottom:18px">
+        <div class="titulo-sec mb-18">
           <p class="eyebrow">Contacto</p>
           <h2>Usted es muy <span>importante</span> para nosotros</h2>
         </div>
@@ -424,7 +427,6 @@
 
   <div id="pie"></div>
 
-  <script src="js/config.js?v=20261014"></script>
-  <script src="js/sitio.js?v=20261014"></script>
+  <script type="module" src="js/sitio.js?v=20261207"></script>
 </body>
 </html>

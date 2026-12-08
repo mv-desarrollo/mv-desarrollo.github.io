@@ -1,0 +1,172 @@
+/* =========================================================
+   M&V Desarrollo y Productividad Empresarial
+   Página de inicio (index.html)
+   Portada con video, servicios, sectores, nosotros, equipo y contacto.
+   ========================================================= */
+
+/* ---------- Portada con video ---------- */
+.hero-video { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; color: #fff; overflow: hidden; background: var(--navy-900); }
+.hero-video video, .hero-video .poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero-video::before { content: ""; position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(90deg, rgba(1,16,46,.92) 0%, rgba(2,27,61,.78) 38%, rgba(4,35,74,.35) 72%, rgba(4,35,74,.25) 100%),
+              linear-gradient(0deg, rgba(1,16,46,.65) 0%, rgba(1,16,46,0) 35%); }
+.hero-video::after { content: ""; position: absolute; z-index: 1; left: -10%; right: -10%; bottom: -1px; height: 120px;
+  background: radial-gradient(120% 100% at 50% 100%, transparent 58%, rgba(197,146,60,.95) 59%, rgba(211,165,82,.9) 60.2%, transparent 61.4%); opacity: .9; pointer-events: none; }
+.hero-video .in { position: relative; z-index: 2; width: 100%; padding-top: 170px; padding-bottom: 150px; }
+.hero-video .contenido { max-width: 700px; }
+.hero-video h1 { font-size: clamp(36px, 5.4vw, 66px); font-weight: 800; letter-spacing: -1px; line-height: 1.06; margin-bottom: 22px; }
+.hero-video h1 .script { display: block; font-size: 1.32em; line-height: 1; margin-top: 4px; color: var(--oro-3); }
+.hero-video .lead { font-size: clamp(16.5px, 1.5vw, 19px); color: #DCE3F0; max-width: 600px; margin-bottom: 34px; }
+.hero-video .eyebrow { color: var(--oro-3); }
+.pilares { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 44px; padding-top: 26px; border-top: 1px solid rgba(255,255,255,.18); font: 600 13.5px var(--hd); letter-spacing: 1.4px; text-transform: uppercase; color: #E7ECF6; }
+.pilares span { display: inline-flex; align-items: center; gap: 9px; }
+.pilares span::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--oro-2); }
+.pausa { position: absolute; z-index: 3; right: 28px; bottom: 132px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.5); background: rgba(1,16,46,.4); color: #fff; cursor: pointer; display: grid; place-items: center; backdrop-filter: blur(4px); }
+.pausa svg { width: 18px; height: 18px; }
+.pausa:hover { background: rgba(1,16,46,.7); }
+
+/* ---------- Franja de datos ---------- */
+.franja-datos { position: relative; z-index: 5; margin-top: -64px; }
+.franja-datos .caja { background: #fff; border-radius: var(--radio); box-shadow: var(--sombra-2); display: grid; grid-template-columns: repeat(4, 1fr); overflow: hidden; }
+.dato-h { padding: 30px 28px; }
+.dato-h + .dato-h { border-left: 1px solid var(--linea); }
+.dato-h .num { font: 800 40px var(--hd); color: var(--navy); line-height: 1; }
+.dato-h .num small { font-size: 16px; color: var(--oro); font-weight: 700; margin-left: 4px; }
+.dato-h p { margin: 10px 0 0; color: var(--gris); font-size: 14.5px; line-height: 1.45; }
+
+/* ---------- Tarjetas de servicio con video (estilo editorial) ---------- */
+.servicios { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; }
+.servicio { background: var(--fondo); border-radius: var(--radio); overflow: hidden; display: flex; flex-direction: column; text-decoration: none; color: inherit; transition: transform .25s, box-shadow .25s; }
+.servicio:hover { transform: translateY(-4px); box-shadow: var(--sombra-2); }
+.servicio:hover .flecha { transform: translateX(4px); background: var(--navy); }
+.medio { position: relative; aspect-ratio: 16 / 9; background: var(--navy-900); overflow: hidden; }
+.medio video, .medio img { width: 100%; height: 100%; object-fit: cover; }
+.medio::after { content: ""; position: absolute; inset: auto 0 0 0; height: 45%; background: linear-gradient(0deg, rgba(1,16,46,.55), transparent); pointer-events: none; }
+.medio .etiqueta { position: absolute; z-index: 1; left: 18px; bottom: 16px; font: 700 11.5px var(--hd); letter-spacing: 2px; text-transform: uppercase; color: #fff; background: rgba(4,35,74,.7); padding: 7px 12px; border-radius: 999px; border: 1px solid rgba(240,205,131,.5); backdrop-filter: blur(3px); }
+.servicio .cuerpo { padding: 30px 32px 32px; display: flex; flex-direction: column; flex: 1; }
+.servicio h3 { font-size: 24px; font-weight: 800; color: var(--navy); margin-bottom: 10px; }
+.servicio p { color: var(--gris); margin-bottom: 18px; }
+.servicio ul { margin: 0 0 24px; padding: 0; list-style: none; }
+.servicio li { position: relative; padding-left: 24px; margin: 7px 0; font-size: 15.5px; }
+.servicio li::before { content: ""; position: absolute; left: 0; top: 8px; width: 12px; height: 7px; border-left: 2px solid var(--oro); border-bottom: 2px solid var(--oro); transform: rotate(-45deg); }
+.servicio .pie-tarjeta { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; font: 700 14.5px var(--hd); color: var(--navy); }
+
+/* ---------- Sectores ---------- */
+.sectores { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.sector { background: #fff; border: 1px solid var(--linea); border-radius: var(--radio); padding: 30px 26px; text-decoration: none; color: inherit; transition: border-color .2s, transform .2s, box-shadow .2s; display: flex; flex-direction: column; }
+.sector:hover { border-color: var(--oro-2); transform: translateY(-3px); box-shadow: var(--sombra); }
+.sector h3 { font-size: 18px; color: var(--navy); margin-bottom: 8px; }
+.sector p { color: var(--gris); font-size: 14.5px; margin: 0 0 14px; }
+.sector .normas-mini { margin-top: auto; font: 600 12px var(--hd); color: var(--oro-osc); letter-spacing: .4px; }
+
+/* ---------- Normas (chips en inicio) ---------- */
+.normas-chips { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.chip-norma { display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: 999px; background: #fff; border: 1px solid var(--linea); text-decoration: none; font: 700 14px var(--hd); color: var(--navy); transition: all .2s; }
+.chip-norma small { font: 500 12.5px var(--tx); color: var(--gris); }
+.chip-norma:hover { border-color: var(--oro); background: var(--oro-claro); }
+
+/* ---------- Nosotros ---------- */
+.nosotros { display: grid; grid-template-columns: 1.05fr .95fr; gap: 64px; align-items: center; }
+.nosotros .texto p { color: #3C4558; font-size: 17px; }
+.nosotros .texto .cita, .cita { font: 400 36px/1.2 var(--script); color: var(--oro); margin: 26px 0 !important; }
+.lista-check { list-style: none; padding: 0; margin: 22px 0; }
+.lista-check li { display: flex; gap: 14px; align-items: flex-start; margin: 14px 0; font-size: 16.5px; }
+.lista-check svg { width: 24px; height: 24px; color: var(--oro); flex: none; margin-top: 1px; }
+.foto-marco { position: relative; }
+.foto-marco img { border-radius: var(--radio); box-shadow: var(--sombra-2); width: 100%; height: auto; }
+.foto-marco::before { content: ""; position: absolute; inset: 22px -22px -22px 22px; border: 2px solid var(--oro-2); border-radius: var(--radio); z-index: -1; }
+.foto-marco .sello { position: absolute; left: -26px; bottom: 34px; background: var(--navy); color: #fff; border-radius: 14px; padding: 18px 22px; box-shadow: var(--sombra-2); }
+.sello b { display: block; font: 800 30px var(--hd); color: var(--oro-3); line-height: 1; }
+.sello span { font-size: 13px; color: #C9D2E4; }
+.mvv { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 72px; }
+.card { background: #fff; border: 1px solid var(--linea); border-radius: var(--radio); padding: 30px 28px; box-shadow: var(--sombra); }
+.card h3 { display: flex; align-items: center; gap: 12px; font-size: 18px; color: var(--navy); margin-bottom: 12px; }
+.card h3 svg { width: 26px; height: 26px; color: var(--oro); flex: none; }
+.card p { margin: 0; color: var(--gris); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font: 600 12.5px var(--hd); color: var(--navy); background: var(--oro-claro); border-radius: 999px; padding: 7px 12px; }
+
+/* ---------- Equipo ---------- */
+.equipo { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; }
+.persona { display: grid; grid-template-columns: 220px 1fr; background: #fff; border-radius: var(--radio); overflow: hidden; box-shadow: var(--sombra); border: 1px solid var(--linea); }
+.persona img { width: 100%; height: 100%; object-fit: cover; object-position: top; min-height: 280px; }
+.persona .info { padding: 30px 28px; display: flex; flex-direction: column; justify-content: center; }
+.persona .rol { font: 700 12px var(--hd); letter-spacing: 2px; text-transform: uppercase; color: var(--oro); margin-bottom: 8px; }
+.persona h3 { font-size: 22px; color: var(--navy); margin-bottom: 4px; }
+.persona .titulo { color: var(--gris); font-size: 15px; margin-bottom: 14px; }
+.persona ul { list-style: none; padding: 0; margin: 0; font-size: 14.5px; }
+.persona li { padding: 5px 0; border-top: 1px dashed var(--linea); }
+
+/* ---------- Línea de tiempo (Nuestro camino) ---------- */
+.camino { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: center; }
+.tiempo { list-style: none; margin: 0; padding: 0; position: relative; }
+.tiempo::before { content: ""; position: absolute; left: 21px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--oro), rgba(197,146,60,.15)); }
+.tiempo li { position: relative; padding: 0 0 26px 64px; }
+.tiempo li:last-child { padding-bottom: 0; }
+.tiempo .punto { position: absolute; left: 0; top: 0; width: 44px; height: 44px; border-radius: 50%; background: var(--navy); color: var(--oro-3); display: grid; place-items: center; box-shadow: 0 0 0 4px var(--navy-900), 0 0 0 5px rgba(197,146,60,.6); }
+.tiempo .punto svg { width: 20px; height: 20px; }
+.tiempo h3 { font-size: 17px; color: #fff; margin: 3px 0 6px; }
+.tiempo p { margin: 0; color: #BFC9DD; font-size: 15px; }
+.camino figure { margin: 0; }
+.camino figure img { border-radius: var(--radio); box-shadow: 0 30px 60px rgba(0,0,0,.35); cursor: zoom-in; }
+.camino figcaption { font-size: 13px; color: #9FAAC2; margin-top: 10px; text-align: center; }
+
+/* ---------- Dos columnas con video ---------- */
+.dos-col { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.video-marco { position: relative; border-radius: var(--radio); overflow: hidden; box-shadow: var(--sombra-2); aspect-ratio: 16/10; background: var(--navy-900); }
+.video-marco video, .video-marco img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- Contacto ---------- */
+.contacto { display: grid; grid-template-columns: .85fr 1.15fr; gap: 56px; align-items: start; }
+.contacto-info p { color: var(--gris); font-size: 17px; }
+.medios { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 14px; }
+.medios li a, .medios li > span { display: flex; align-items: center; gap: 16px; padding: 18px 20px; background: #fff; border: 1px solid var(--linea); border-radius: 14px; text-decoration: none; color: var(--navy); font-weight: 700; transition: border-color .2s; }
+.medios li a:hover { border-color: var(--oro); }
+.medios .ico-oro { width: 46px; height: 46px; margin: 0; box-shadow: none; }
+.medios .ico-oro svg { width: 22px; height: 22px; }
+.medios small { display: block; font-weight: 400; color: var(--gris); font-size: 13px; }
+.formulario { background: #fff; border-radius: 20px; padding: 38px 36px; box-shadow: var(--sombra-2); border: 1px solid var(--linea); }
+.formulario h3 { font-size: 22px; color: var(--navy); margin-bottom: 6px; }
+.formulario > p { color: var(--gris); margin-bottom: 24px; font-size: 15px; }
+.campos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; }
+.campo { display: flex; flex-direction: column; gap: 6px; }
+.campo.ancho { grid-column: 1 / -1; }
+.campo label { font: 600 13px var(--hd); color: var(--navy); }
+.campo input, .campo select, .campo textarea { font: 16px var(--tx); color: var(--tinta); padding: 13px 14px; border: 1px solid #CDD3DE; border-radius: 10px; background: #fff; width: 100%; }
+.campo textarea { min-height: 110px; resize: vertical; }
+.campo input:focus, .campo select:focus, .campo textarea:focus { outline: none; border-color: var(--oro); box-shadow: 0 0 0 3px rgba(197,146,60,.2); }
+.casilla { grid-column: 1 / -1; display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--gris); }
+.casilla input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--oro); flex: none; }
+.form-acciones { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+.form-aviso { grid-column: 1 / -1; font-size: 14px; color: var(--ok); margin: 0; min-height: 1em; }
+.form-nota { grid-column: 1 / -1; font-size: 13px; color: var(--gris-2); margin: 0; }
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 1000px) {
+  .sectores { grid-template-columns: repeat(2, 1fr); }
+  .nosotros, .camino, .contacto, .dos-col { grid-template-columns: 1fr; gap: 44px; }
+  .mvv { grid-template-columns: 1fr; }
+  .equipo { grid-template-columns: 1fr; }
+  .franja-datos .caja { grid-template-columns: repeat(2, 1fr); }
+  .dato-h:nth-child(3) { border-left: 0; }
+  .dato-h:nth-child(n+3) { border-top: 1px solid var(--linea); }
+  .foto-marco .sello { left: 16px; }
+}
+@media (max-width: 760px) {
+  .servicios, .sectores { grid-template-columns: 1fr; }
+  .persona { grid-template-columns: 1fr; }
+  .persona img { aspect-ratio: 4/3.4; min-height: 0; }
+  .hero-video .in { padding-top: 140px; padding-bottom: 130px; }
+  .pausa { right: auto; left: 16px; bottom: 74px; width: 40px; height: 40px; }
+  .foto-marco .sello { left: 12px; bottom: 12px; padding: 12px 16px; }
+  .sello b { font-size: 22px; }
+  .nosotros .texto .cita { font-size: 30px; }
+  .pilares { gap: 8px 18px; font-size: 12px; }
+  .franja-datos { margin-top: -40px; }
+  .dato-h { padding: 22px 18px; }
+  .dato-h .num { font-size: 30px; }
+  .campos { grid-template-columns: 1fr; }
+  .formulario { padding: 28px 20px; }
+  .foto-marco::before { inset: 12px -8px -12px 12px; }
+}
+.video-marco.panoramico { aspect-ratio: 3 / 1; margin-bottom: 34px; }

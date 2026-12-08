@@ -1,0 +1,23 @@
+/* =========================================================
+   M&V Desarrollo y Productividad Empresarial
+   Metodología (metodologia.html)
+   Pasos de implementación.
+   ========================================================= */
+
+/* ---------- Metodología ---------- */
+.pasos-met { list-style: none; margin: 0 auto; padding: 0; max-width: 980px; counter-reset: paso; position: relative; }
+.pasos-met::before { content: ""; position: absolute; left: 35px; top: 30px; bottom: 30px; width: 2px; background: linear-gradient(var(--oro), var(--navy-3)); }
+.pasos-met li { position: relative; display: grid; grid-template-columns: 72px 1fr; gap: 28px; margin-bottom: 26px; }
+.pasos-met .num { width: 72px; height: 72px; border-radius: 50%; background: var(--navy); color: var(--oro-3); display: grid; place-items: center; font: 800 22px var(--hd); box-shadow: 0 0 0 6px #fff, 0 0 0 8px var(--oro-2); position: relative; z-index: 1; }
+.pasos-met .caja-paso { background: #fff; border: 1px solid var(--linea); border-radius: var(--radio); padding: 26px 30px; box-shadow: var(--sombra); }
+.pasos-met h3 { font-size: 20px; color: var(--navy); margin-bottom: 8px; }
+.pasos-met p { color: var(--gris); margin: 0; }
+.pasos-met .clave { display: inline-block; font: 700 11.5px var(--hd); letter-spacing: 1.5px; text-transform: uppercase; color: var(--oro-osc); background: var(--oro-claro); border-radius: 999px; padding: 5px 11px; margin-bottom: 10px; }
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 760px) {
+  .pasos-met::before { left: 23px; }
+  .pasos-met li { grid-template-columns: 48px 1fr; gap: 16px; }
+  .pasos-met .num { width: 48px; height: 48px; font-size: 16px; box-shadow: 0 0 0 4px #fff, 0 0 0 6px var(--oro-2); }
+  .pasos-met .caja-paso { padding: 20px; }
+}

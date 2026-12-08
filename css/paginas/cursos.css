@@ -1,0 +1,107 @@
+/* =========================================================
+   M&V Desarrollo y Productividad Empresarial
+   Cursos (cursos.html y curso.html)
+   Lista de cursos y visor protegido de diapositivas.
+   ========================================================= */
+
+/* ---------- Lista de cursos ---------- */
+.cursos-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; }
+.curso-card { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--linea); border-top: 4px solid var(--oro); border-radius: var(--radio); padding: 26px 26px 22px; box-shadow: var(--sombra); text-decoration: none; color: inherit; transition: transform .2s, box-shadow .2s, border-color .2s; }
+.curso-card:hover { transform: translateY(-3px); box-shadow: var(--sombra-2); }
+.cc-cab { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; min-height: 26px; }
+.cc-norma { font: 700 11.5px var(--hd); letter-spacing: 1px; text-transform: uppercase; color: var(--oro-osc); background: var(--oro-claro); border-radius: 999px; padding: 6px 11px; }
+.cc-clave { display: inline-flex; align-items: center; gap: 6px; font: 600 12px var(--hd); color: var(--navy); }
+.cc-clave svg { width: 15px; height: 15px; color: var(--oro); }
+.curso-card h3 { font-size: 20px; font-weight: 800; color: var(--navy); margin-bottom: 10px; }
+.curso-card p { color: var(--gris); font-size: 15px; margin-bottom: 18px; }
+.cc-pie { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; font: 600 13.5px var(--hd); color: var(--gris); }
+.cc-pie > span:first-child { display: inline-flex; align-items: center; gap: 8px; }
+.cc-pie svg { width: 18px; height: 18px; color: var(--oro); }
+.estado .btn { margin-top: 12px; }
+
+/* ---------- Página del curso ---------- */
+.curso-cab { background: linear-gradient(118deg, var(--navy-950) 0%, var(--navy) 60%, var(--navy-2) 100%); color: #fff; }
+.curso-cab .in { padding-top: 28px; padding-bottom: 26px; }
+.curso-cab .migas { margin-bottom: 10px; }
+.curso-cab h1 { font-size: clamp(22px, 2.8vw, 34px); font-weight: 800; letter-spacing: -.3px; }
+.curso-ayuda { margin: 8px 0 0; font-size: 14px; color: #C2CBE0; }
+.curso-ayuda b { color: var(--oro-3); }
+.curso-zona { background: var(--fondo); padding: 24px 0 64px; min-height: 60vh; }
+.curso-zona > .in { padding-top: 24px; }
+
+/* Clave de acceso */
+.form-clave { max-width: 620px; margin: 0 auto; }
+.fc-cuerpo { padding: 22px 26px 26px; }
+.fc-cuerpo label { display: block; font: 600 13px var(--hd); color: var(--navy); margin-bottom: 8px; }
+.fila-clave { display: flex; gap: 10px; }
+.fila-clave input { flex: 1; min-width: 0; font: 600 17px var(--hd); letter-spacing: 1px; padding: 13px 16px; border: 1px solid #CDD3DE; border-radius: 10px; }
+.fila-clave input:focus { outline: none; border-color: var(--oro); box-shadow: 0 0 0 3px rgba(197,146,60,.2); }
+.fc-error { color: var(--mal); font-size: 14px; margin: 12px 0 0; }
+
+/* ---------- Visor de diapositivas ---------- */
+.visor-curso { --alto-visor: calc(100vh - 150px); position: relative; display: flex; flex-direction: column; max-width: 1400px; margin: 0 auto; background: #0B1A33; border-radius: var(--radio); overflow: hidden; box-shadow: var(--sombra-2); outline: none; }
+.visor-curso:focus-visible { box-shadow: 0 0 0 3px var(--oro-2), var(--sombra-2); }
+.visor-barra { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; padding: 10px 14px; background: var(--navy-950); color: #fff; border-bottom: 1px solid rgba(255,255,255,.08); }
+.vb-titulo { flex: 1 1 200px; min-width: 0; margin: 0; font: 700 14px var(--hd); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #E7ECF6; }
+.vb-grupo { display: flex; align-items: center; gap: 4px; background: rgba(255,255,255,.06); border-radius: 999px; padding: 3px; }
+.visor-barra button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 36px; min-width: 36px; padding: 0 10px; border: 0; border-radius: 999px; background: transparent; color: #E7ECF6; font: 600 13px var(--hd); cursor: pointer; transition: background .15s, color .15s; }
+.visor-barra button:hover:not(:disabled) { background: rgba(255,255,255,.12); color: #fff; }
+.visor-barra button:disabled { opacity: .35; cursor: default; }
+.visor-barra button svg { width: 18px; height: 18px; flex: none; }
+.vb-modo button[aria-pressed="true"] { background: var(--oro); color: #fff; }
+.vb-contador, .vb-zoom { font: 600 13px var(--hd); color: #C2CBE0; min-width: 64px; text-align: center; font-variant-numeric: tabular-nums; }
+.vb-contador b { color: #fff; }
+.vb-zoom { min-width: 48px; }
+.vb-completa { background: rgba(255,255,255,.06) !important; }
+
+.visor-escenario { position: relative; height: var(--alto-visor); min-height: 320px; overflow: auto; padding: 18px; overscroll-behavior: contain; scrollbar-color: rgba(255,255,255,.3) transparent; }
+.visor-pista { --ancho-d: 900px; display: flex; flex-direction: column; align-items: center; gap: 18px; min-width: min-content; }
+.modo-diapositivas { min-height: 100%; justify-content: center; }
+.ampliado .modo-diapositivas { justify-content: flex-start; }
+.diapositiva { position: relative; margin: 0; width: var(--ancho-d); max-width: none; flex: none; background: #fff; border-radius: 6px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+.diapositiva canvas { display: block; width: 100%; height: 100%; }
+.d-num { position: absolute; right: 10px; bottom: 8px; font: 700 11px var(--hd); color: rgba(4,35,74,.45); pointer-events: none; }
+.cargando-d::after { content: ""; position: absolute; inset: 0; margin: auto; width: 38px; height: 38px; border-radius: 50%; border: 3px solid var(--linea); border-top-color: var(--oro); animation: girar 0.9s linear infinite; }
+.error-d { cursor: pointer; }
+.error-d::after { content: "No se pudo cargar · toque para reintentar"; position: absolute; inset: 0; display: grid; place-items: center; font: 600 14px var(--hd); color: var(--mal); background: var(--mal-bg); }
+
+.visor-aviso { position: absolute; left: 50%; bottom: 18px; transform: translate(-50%, 20px); margin: 0; padding: 10px 18px; border-radius: 999px; background: rgba(1,16,46,.92); color: #fff; font: 600 13.5px var(--hd); opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; z-index: 5; text-align: center; max-width: 90%; }
+.visor-aviso.visible { opacity: 1; transform: translate(-50%, 0); }
+
+/* Pantalla completa (API del navegador) y modo inmersivo (iPhone) */
+.visor-curso:fullscreen { max-width: none; border-radius: 0; width: 100vw; height: 100vh; }
+.visor-curso:-webkit-full-screen { max-width: none; border-radius: 0; width: 100vw; height: 100vh; }
+.visor-curso:fullscreen .visor-escenario { height: auto; flex: 1; }
+.visor-curso:-webkit-full-screen .visor-escenario { height: auto; flex: 1; }
+.visor-curso.inmersivo { position: fixed; inset: 0; z-index: 300; max-width: none; border-radius: 0; height: 100dvh; }
+.visor-curso.inmersivo .visor-escenario { height: auto; flex: 1; }
+body.sin-scroll { overflow: hidden; }
+
+/* ---------- Protección del contenido ---------- */
+.contenido-protegido .curso-zona,
+.contenido-protegido .curso-zona * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.contenido-protegido .curso-zona input { -webkit-user-select: text; user-select: text; }
+.diapositiva canvas { pointer-events: none; }
+.difuminado .visor-escenario { filter: blur(22px); transition: filter .1s; }
+@media print {
+  .contenido-protegido body * { display: none !important; }
+  .contenido-protegido body::after { content: "La impresión del material de los cursos de M&V no está permitida."; display: block; padding: 40px; font: 700 18px Arial, sans-serif; }
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 760px) {
+  .curso-zona { padding: 12px 0 40px; }
+  .curso-zona > .visor-curso { border-radius: 0; }
+  .visor-curso { --alto-visor: calc(100svh - 190px); }
+  .visor-escenario { padding: 10px; }
+  /* Modo diapositivas en celular: el visor mide lo que la diapositiva (sin franjas vacías) */
+  .visor-curso[data-modo="diapositivas"]:not(.inmersivo):not(:fullscreen) .visor-escenario { height: auto; min-height: 0; }
+  .visor-pista { gap: 10px; }
+  .vb-titulo { flex-basis: 100%; }
+  .vb-modo span, .vb-completa span { display: none; }
+  .visor-barra { gap: 8px; padding: 8px 10px; justify-content: space-between; }
+  .vb-contador { min-width: 52px; }
+  .curso-ayuda { display: none; }
+  .fila-clave { flex-wrap: wrap; }
+  .fila-clave .btn { flex: 1 1 100%; }
+}
