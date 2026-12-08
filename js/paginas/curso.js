@@ -10,12 +10,12 @@
    en el servidor (Apps Script); aquí solo se guarda un token
    firmado y temporal para no pedir el código en cada recarga.
    ========================================================= */
-import { MV } from '../config.js?v=20261212';
-import { esc, urlWhatsApp } from '../nucleo/utilidades.js?v=20261212';
+import { MV } from '../config.js?v=20261213';
+import { esc, urlWhatsApp } from '../nucleo/utilidades.js?v=20261213';
 import { abrirCurso, validarCodigo, registrarCorreo, ingresarConCorreo, verificarCodigo,
-         pedirDiapositiva, aImagen } from '../cursos/api.js?v=20261212';
-import { crearVisor } from '../cursos/visor.js?v=20261212';
-import { protegerContenido } from '../cursos/proteccion.js?v=20261212';
+         pedirDiapositiva, aImagen } from '../cursos/api.js?v=20261213';
+import { crearVisor } from '../cursos/visor.js?v=20261213';
+import { protegerContenido } from '../cursos/proteccion.js?v=20261213';
 
 const zona = document.getElementById('zonaCurso');
 const titulo = document.getElementById('tituloCurso');
@@ -187,7 +187,8 @@ function pantallaOtp(correo, pedirOtraVez, r0, generico) {
       '<span class="acc-etq">Verificación</span>' +
       '<h3>Revisa tu correo</h3>' +
       (generico
-        ? '<p>Si tu correo <b>' + esc(correo) + '</b> está registrado para este curso, te llegará un código de verificación.</p>'
+        ? '<p>Si tu correo <b>' + esc(correo) + '</b> está registrado para este curso, te llegará un código de verificación.</p>' +
+          '<p class="acc-aviso">¿Es tu primera vez? Tu correo aún no está registrado: regresa con «Usar otro correo» y entra con <b>Introducir código</b> (el código que te dio M&amp;V).</p>'
         : '<p>Se te ha enviado un código de verificación al correo <b>' + esc(correo) + '</b>.</p>') +
       '<p class="acc-nota">El código vence en 15 minutos. Si no lo ves, revisa tu carpeta de spam o correo no deseado.</p>' +
       '<label for="inOtp">Código de verificación</label>' +

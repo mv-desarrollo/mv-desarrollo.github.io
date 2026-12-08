@@ -2,10 +2,10 @@
    Pie de página y botón flotante de WhatsApp
    Se dibuja dentro de <div id="pie"></div>
    ========================================================= */
-import { ICO } from './iconos.js?v=20261212';
-import { ENLACES } from './enlaces.js?v=20261212';
-import { redes } from './redes.js?v=20261212';
-import { esc, urlWhatsApp } from './utilidades.js?v=20261212';
+import { ICO } from './iconos.js?v=20261213';
+import { ENLACES } from './enlaces.js?v=20261213';
+import { redes } from './redes.js?v=20261213';
+import { esc, urlWhatsApp } from './utilidades.js?v=20261213';
 
 export function montarPie(C) {
   const pie = document.getElementById('pie');

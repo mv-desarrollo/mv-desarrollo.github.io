@@ -1,5 +1,5 @@
 /* Catálogo de cursos (formacion.html): búsqueda sin acentos en #catalogo */
-import { quitarAcentos } from '../nucleo/utilidades.js?v=20261212';
+import { quitarAcentos } from '../nucleo/utilidades.js?v=20261213';
 
 export function iniciarCatalogo() {
   const buscador = document.getElementById('buscarCurso');

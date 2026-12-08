@@ -4,8 +4,8 @@
    administración (títulos, liga de Drive y orden) y la hoja
    "Accesos" controla quién puede entrar (clave de un uso + correo).
    ========================================================= */
-import { MV } from '../config.js?v=20261212';
-import { consultarApi } from '../nucleo/utilidades.js?v=20261212';
+import { MV } from '../config.js?v=20261213';
+import { consultarApi } from '../nucleo/utilidades.js?v=20261213';
 
 const API = MV.apiCursos || MV.apiVerificacion;
 

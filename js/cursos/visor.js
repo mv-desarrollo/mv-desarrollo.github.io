@@ -6,8 +6,8 @@
    · Zoom (botones, Ctrl + rueda, teclas + / −) con desplazamiento.
    Las diapositivas se dibujan en <canvas> con marca de agua.
    ========================================================= */
-import { esc } from '../nucleo/utilidades.js?v=20261212';
-import { marcaDeAgua } from './proteccion.js?v=20261212';
+import { esc } from '../nucleo/utilidades.js?v=20261213';
+import { marcaDeAgua } from './proteccion.js?v=20261213';
 
 const ZOOM_MIN = 0.5, ZOOM_MAX = 4, ZOOM_PASO = 0.25;
 const SIMULTANEAS = 3;   // diapositivas que se piden a la vez
