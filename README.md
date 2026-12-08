@@ -1,6 +1,6 @@
 # Sitio web — M&V Desarrollo y Productividad Empresarial
 
-Sitio estático publicado con **GitHub Pages** (gratis, con HTTPS): https://mv-desarrollo.github.io
+Sitio estático publicado con **GitHub Pages** (gratis, con HTTPS) en el dominio propio https://mv-desarrollo.com (DNS en Cloudflare; la liga antigua mv-desarrollo.github.io redirige sola)
 
 | Archivo | Para qué sirve |
 |---|---|
